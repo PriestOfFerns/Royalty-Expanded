@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>  
+
+  <WorldObjectDef>
+    <defName>HuntingTripDef</defName>
+    <label>royal hunting trip</label>
+    <description>The site of a noble's hunting ground.</description>
+    <worldObjectClass>RoyaltyExpanded.WorldObject_HuntingTrip</worldObjectClass>
+    <texture>World/GenericWorldIcon</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/RoyalHuntingTrip</expandingIconTexture>
+    <expandingIconPriority>71</expandingIconPriority>
+    <comps>
+      <li Class="WorldObjectCompProperties_Timeout" />
+    </comps>
+  </WorldObjectDef>
+  
+</Defs>

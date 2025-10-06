@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Hunting Trip -->
+  <LetterLabelHuntingTrip_Disaster>Hunting trip disaster</LetterLabelHuntingTrip_Disaster>
+  <LetterContentHuntingTrip_Disaster>The hunting trip was a complete disaster. Your hunter not only got mauled, but in a state of panic also managed to shoot the {0}.</LetterContentHuntingTrip_Disaster>
+  <LetterLabelHuntingTrip_Backfire>Hunting trip major failure</LetterLabelHuntingTrip_Backfire>
+  <LetterContentHuntingTrip_Backfire>The hunting trip didn't go well. The {0} laughed at your hunter after an embarrasing trip and fall</LetterContentHuntingTrip_Backfire>
+  <LetterLabelHuntingTrip_Success>Hunting trip success</LetterLabelHuntingTrip_Success>
+  <LetterContentHuntingTrip_Success>The hunting trip was a complete success. Your hunter gained the {0}'s respect.</LetterContentHuntingTrip_Success>
+  <LetterLabelHuntingTrip_Triumph>Hunting trip triumph</LetterLabelHuntingTrip_Triumph>
+  <LetterContentHuntingTrip_Triumph>The hunting trip was a great triumph! The {0} was deeply impressed. He even let your hunter keep the kill</LetterContentHuntingTrip_Triumph>
+
+  <HonorGainedRE>{0}, has gained {1} Honor.</HonorGainedRE>
+  <HonorLostRE>{0}, has lost {1} Honor.</HonorLostRE>
+  
+</LanguageData>

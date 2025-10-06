@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  
+	
+	<IncidentDef>
+		<defName>RoyalHuntingTrip</defName>
+		<label>Royal Hunting Trip</label>
+		<category>GiveQuest</category>
+		<targetTags>
+			<li>World</li>
+		</targetTags>
+		<workerClass>RoyaltyExpanded.IncidentWorker_HuntingTrip</workerClass>
+		<letterLabel>Royal hunting trip</letterLabel>
+		<letterText>[PAWN_nameDef], {0} of {1}, has sent us a message. They have invited us to go hunt with them on their reserve. This is a good opportunity to gain some honor, but beware - a poor hunter can do more bad than good. He could get injured or lose honor from his poor hunting \n\nThe offer will expire after {2} days.</letterText>
+		<letterDef>NeutralEvent</letterDef>
+		<baseChance>1</baseChance>
+		<minRefireDays>1</minRefireDays>
+	</IncidentDef>
+  
+</Defs>
