@@ -1,6 +1,7 @@
 ﻿using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
+using RoyalsExpanded;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -13,29 +14,9 @@ using Verse.AI.Group;
 using Verse.Noise;
 
 
-public class PawnComp : WorldObjectComp
-{
-    private Pawn pawn;
-
-    public void setPawn(Pawn pawn) { this.pawn = pawn; }
-
-    public Pawn GetPawn() { return this.pawn; }
-
-    public override void PostExposeData()
-    {
-        base.PostExposeData();
-        Scribe_Values.Look(ref pawn, "pawn");
-    }
-}
-
 namespace RoyaltyExpanded
 {
 
-    [DefOf]
-    public static class DefsOfRoyaltyExpanded
-    {
-        public static WorldObjectDef HuntingTripDef;
-    }
      public class IncidentWorker_HuntingTrip : IncidentWorker
     {
         
@@ -76,7 +57,6 @@ namespace RoyaltyExpanded
                .def;
 
             RoyalTitleDef title = DefDatabase<RoyalTitleDef>.AllDefs.Where(x => x.seniority > colonyTitle.seniority).RandomElementByWeight(x => x.commonality);
-            // This is the noble
             Pawn noble = VFEEmpire.EmpireUtility.GenerateNoble(title);
 
             WorldObject_HuntingTrip huntingTrip = (WorldObject_HuntingTrip)WorldObjectMaker.MakeWorldObject(DefsOfRoyaltyExpanded.HuntingTripDef);
@@ -228,28 +208,6 @@ namespace RoyaltyExpanded
         [DebuggerHidden]
         public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Caravan caravan)
         {
-            //Old Stuff that gets removed the apparently produced errors
-            /*
-            yield return new FloatMenuOption("VisitPeaceTalks".Translate(new object[]
-            {
-                this.Label
-            }), delegate
-            {
-                caravan.pather.StartPath(this.Tile, new CaravanArrivalAction_VisitDoctorRequest(this), true);
-            }, MenuOptionPriority.Default, null, null, 0f, null, this);
-            if (Prefs.DevMode)
-            {
-                yield return new FloatMenuOption("VisitPeaceTalks".Translate(new object[]
-                {
-                    this.Label
-                }) + " (Dev: instantly)", delegate
-                {
-                    caravan.Tile = this.Tile;
-                    caravan.pather.StopDead();
-                    new CaravanArrivalAction_VisitDoctorRequest(this).Arrived(caravan);
-                }, MenuOptionPriority.Default, null, null, 0f, null, this);
-            }
-            */
 
             foreach (FloatMenuOption o in base.GetFloatMenuOptions(caravan))
             {
@@ -314,7 +272,7 @@ namespace RoyaltyExpanded
 
         public static IEnumerable<FloatMenuOption> GetFloatMenuOptions(Caravan caravan, WorldObject_HuntingTrip researchRequest)
         {
-            return CaravanArrivalActionUtility.GetFloatMenuOptions<CaravanArrivalAction_HuntingTrip>(() => CanVisit(caravan, researchRequest), () => new CaravanArrivalAction_HuntingTrip(researchRequest), "VisitPeaceTalks".Translate(researchRequest.Label), caravan, researchRequest.Tile, researchRequest);
+            return CaravanArrivalActionUtility.GetFloatMenuOptions(() => CanVisit(caravan, researchRequest), () => new CaravanArrivalAction_HuntingTrip(researchRequest), "VisitPeaceTalks".Translate(researchRequest.Label), caravan, researchRequest.Tile, researchRequest);
         }
     }
 }
