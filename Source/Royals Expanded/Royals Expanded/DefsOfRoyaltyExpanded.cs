@@ -1,15 +1,13 @@
 ﻿using RimWorld;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace RoyalsExpanded
+namespace RoyaltyExpanded
 {
     [DefOf]
     public static class DefsOfRoyaltyExpanded
     {
         public static WorldObjectDef HuntingTripDef;
+        public static QuestScriptDef RoyaltyExpanded_RenounceTitleQuest;
+
+        public static FactionDef RoyaltyExpanded_RivalHouse;
     }
 }

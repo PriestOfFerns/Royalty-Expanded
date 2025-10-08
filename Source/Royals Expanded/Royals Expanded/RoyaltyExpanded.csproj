@@ -62,8 +62,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DefsOfRoyaltyExpanded.cs" />
-    <Compile Include="HuntingTrip.cs" />
+    <Compile Include="quests\HuntingTrip.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="quests\RenounceTitleQuest.cs" />
+    <Compile Include="RivalHouse.cs" />
+    <Compile Include="RoyaltyExpandedMod.cs" />
+    <Compile Include="quests\GameComponent_TitleTracker.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <FactionDef ParentName="FactionBase">
+    <defName>RoyaltyExpanded_RivalHouse</defName>
+    <label>A Rival House</label>
+  <description>A powerful, highly jealous collection of Rival Houses within the fractured Empire. They view the your rapid rise in title and influence, as a threat to their own long-held position and House prestige. They seek to sabotage the your ascendance through direct military and subversive action.</description>
+
+    
+    <pawnSingular>rival noble</pawnSingular>
+    <pawnsPlural>rival nobles</pawnsPlural>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <fixedName>The Rival House</fixedName>
+	<allowedCultures><li>Sophian</li></allowedCultures>
+
+	<settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <colorSpectrum>
+      <li>(0.85, 0.1, 0.1)</li>
+    </colorSpectrum>
+    
+    <!-- Core Properties -->
+    <hidden>true</hidden> <!-- Hides from player selection screens -->
+    <permanentEnemy>true</permanentEnemy>
+    <canStageAttacks>false</canStageAttacks>
+    <canUseAvoidGrid>true</canUseAvoidGrid>
+    
+    <!-- Inherit Empire's tech level and apparel -->
+    <techLevel>Ultra</techLevel>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Offworld</li>
+          <li>ImperialFighter</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 1)</li> <!--Constant 1 at all points levels--> 
+      </points>
+    </raidCommonalityFromPointsCurve>
+    <raidLootMaker>EmpireRaidLootMaker</raidLootMaker>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(500, 100)</li> <!-- Can always use relatively strong pawns, because empire doesn't really have weak ones -->
+        <li>(1000, 150)</li>
+        <li>(2000, 250)</li>
+        <li>(2001, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <!-- Normal fights -->
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <RivalHouse_Fighter_Janissary>3</RivalHouse_Fighter_Janissary>
+        </options>
+      </li>
+      <li>
+        <!-- breach fights -->
+        <kindDef>Combat</kindDef>
+        <commonality>10</commonality>
+        <options>
+          <RivalHouse_Fighter_Janissary>3</RivalHouse_Fighter_Janissary>
+        </options>
+      </li>
+      <li>
+        <!-- Base defense, mainly ranged with melee mix-ins -->
+        <kindDef>Settlement</kindDef>
+        <options>
+          <RivalHouse_Fighter_Janissary>3</RivalHouse_Fighter_Janissary>
+      </options>
+      </li>
+    </pawnGroupMakers>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>70</configurationListOrderPriority>
+    <disallowedRaidAgeRestrictions>
+      <li MayRequire="Ludeon.RimWorld.Biotech">Children</li>
+    </disallowedRaidAgeRestrictions>
+
+  </FactionDef>
+
+</Defs>

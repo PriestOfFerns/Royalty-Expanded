@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <QuestScriptDef>
+        <defName>RoyaltyExpanded_RenounceTitleQuest</defName>
+        <autoAccept>true</autoAccept>
+        <rootSelectionWeight>0.0</rootSelectionWeight>
+        <questAvailableLetterLabel>Royal Threats</questAvailableLetterLabel>
+        <questNameRules>
+            <rulesStrings>
+                <li>questName->Royal Threats</li>
+            </rulesStrings>
+        </questNameRules>
+        <questDescriptionRules>
+            <rulesStrings>
+                <li>questDescription-> [askerFactionName] is displeased with your recent actions and rise in power. They have delivered an ultimatum.\n\nYou must renounce your current royal title and all associated privileges, or face the consequences of their wrath. This may include military action, sabotage, or other forms of subversion.\n\nYou have [timeoutTime_duration] to make your decision. If you choose to renounce your title, you will lose all benefits associated with it, but avoid conflict with [askerFactionName]. If you refuse, be prepared for the challenges that lie ahead.\n\nChoose wisely, as this decision will have lasting effects on your standing within the empire and your future endeavors.\n
+                </li>
+            </rulesStrings>
+      </questDescriptionRules>
+
+        <root Class="RoyaltyExpanded.QuestNode_Root_RenounceTitle">
+        </root>
+    </QuestScriptDef>
+</Defs>

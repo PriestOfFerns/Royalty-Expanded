@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  
+
+	
+
+	<PawnKindDef ParentName="StellicGuardBase">
+    <defName>RivalHouse_Fighter_StellicGuardRanged</defName>
+    <label>stellic defender</label>
+	
+
+
+    <titleSelectOne>
+      <li>Freeholder</li>
+      <li>Yeoman</li>
+      <li>Acolyte</li>
+      <li>Knight</li>
+    </titleSelectOne>
+    <weaponTags>
+      <li>SpacerGun</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>11~16</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <initialResistanceRange>14~22</initialResistanceRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="StellicGuardBase">
+    <defName>RivalHouse_Fighter_StellicGuardMelee</defName>
+    <label>stellic warden</label>
+	
+
+
+    <titleSelectOne>
+      <li>Knight</li>
+    </titleSelectOne>
+    <weaponTags>
+      <li>Bladelink</li>
+    </weaponTags>
+    <apparelRequired>
+      <li>Apparel_ShieldBelt</li>
+    </apparelRequired>
+    <skills>
+      <li>
+        <skill>Melee</skill>
+        <range>11~16</range>
+      </li>
+    </skills>
+    <initialResistanceRange>19~30</initialResistanceRange>
+  </PawnKindDef>
+  
+  <PawnKindDef ParentName="JanissaryBase">
+	<defName>RivalHouse_Fighter_Janissary</defName>
+	<label>janissary</label>
+
+	<specificApparelRequirements Inherit="False">
+      <li>
+        <bodyPartGroup>FullHead</bodyPartGroup>
+        <color>(48, 7, 19)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(48, 7, 19)</color>
+      </li>
+      <li>
+        <apparelLayer>Middle</apparelLayer>
+        <color>(48, 7, 19)</color>
+      </li>
+    </specificApparelRequirements>
+
+   </PawnKindDef>
+</Defs>
