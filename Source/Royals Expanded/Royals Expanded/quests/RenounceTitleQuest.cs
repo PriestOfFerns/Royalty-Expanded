@@ -33,56 +33,73 @@ namespace RoyaltyExpanded
 
         public static Quest TriggerQuest(Pawn triggeringPawn)
         {
-            Log.Message("[RoyaltyExpanded] First Baron title achieved. Triggering initial governance quest.");
+            Log.Message("[RoyaltyExpanded] First Baron title achieved. Triggering renouce quest.");
 
             var slate = new Slate();
 
+            // Prepare all the data the quest will need
+            var timeoutTime = (int)(timeLimitDays.RandomInRange * 1f); // 60k ticks per day
+
             slate.Set("askerFactionName", RivalHouse.getRivalHouse().NameColored);
             slate.Set("baron", Current.Game.GetComponent<GameComponent_TitleTracker>().baronPawn);
-            slate.Set("map", triggeringPawn.Map);
-
-            var timeoutTime = (int)(timeLimitDays.RandomInRange * 100);
+            slate.Set("mapParent", triggeringPawn.Map.Parent); // Use MapParent for quests
             slate.Set("timeoutTime", timeoutTime);
+            slate.Set("points", 500f); // Pass points in the slate
 
-            // Generate the quest using the defined QuestScriptDef.
+            // Generate the quest. The game will now automatically call RunInt() below.
             Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(
                 DefsOfRoyaltyExpanded.RoyaltyExpanded_RenounceTitleQuest,
                 slate);
 
-            quest.points = 500f;
-
-            var delayPart = new QuestPart_DelayTillRaid(timeoutTime);
-            delayPart.quest = quest;
-            delayPart.map = triggeringPawn.Map.Parent;
-            delayPart.faction = RivalHouse.getRivalHouse();
-            
-            quest.AddPart(delayPart);
-            quest.SignalPass(null,quest.InitiateSignal);
-
-
-
-            QuestUtility.SendLetterQuestAvailable(quest);
+            if (quest != null)
+            {
+                QuestUtility.SendLetterQuestAvailable(quest);
+            }
 
             return quest;
-
         }
 
+        // THIS IS WHERE THE QUEST LOGIC NOW LIVES
         protected override void RunInt()
         {
-           // This is all handled in [GameComponent_TitleTracker.cs]
+            // Get the static QuestGen and Slate instances
+            Slate slate = QuestGen.slate;
+            Quest quest = QuestGen.quest;
+
+            // Retrieve the variables we set in TriggerQuest
+            int timeoutTime = slate.Get<int>("timeoutTime");
+            MapParent mapParent = slate.Get<MapParent>("mapParent");
+            float points = slate.Get<float>("points");
+            Faction rivalFaction = RivalHouse.getRivalHouse();
+
+            // Use the QuestGen "Delay" tool
+            
+            QuestGen.quest.Delay(timeoutTime, () =>
+            {
+                // This code will run after the delay.
+                // Use the QuestGen "Raid" tool.
+                QuestGen.quest.Raid(mapParent, points, rivalFaction);
+
+            }, QuestGen.slate.Get<string>("inSignal")); // This starts the timer when the quest begins
         }
 
-  
         protected override bool TestRunInt(Slate slate)
         {
             var titleTracker = Current.Game.GetComponent<GameComponent_TitleTracker>();
-            if (titleTracker == null) return false;
-            if (titleTracker.baronPawn == null) return false;
-            if (titleTracker.baronPawn.Dead) return false;
+            if (titleTracker == null || titleTracker.baronPawn == null || titleTracker.baronPawn.Dead)
+            {
+                return false;
+            }
+            // Ensure the rival house exists
+            if (RivalHouse.getRivalHouse() == null)
+            {
+                return false;
+            }
 
             return true;
         }
     }
+}
 
 
     class QuestPart_DelayTillRaid: QuestPart_Delay
@@ -97,7 +114,7 @@ namespace RoyaltyExpanded
 
         public QuestPart_DelayTillRaid(int delayTicks)
         {
-            this.delayTicks = delayTicks; 
+            this.delayTicks = delayTicks;
         }
 
         protected override void Complete(SignalArgs signalArgs)
@@ -116,5 +133,5 @@ namespace RoyaltyExpanded
             Scribe_References.Look(ref quest, "quest");
         }
 
-    }
+    
 }
